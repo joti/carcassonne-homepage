@@ -1,0 +1,58 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Carcassonne – képteszt</title><style>
+:root{color-scheme:light;--green:#253f32;--muted:#65716a;--line:#e0e5df;--paper:#f5f7f3;--accent:#b87524}*{box-sizing:border-box}body{margin:0;background:#fff;color:#20302a;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1180px;margin:auto;padding:16px 18px 22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,33px);letter-spacing:-.03em}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:16px;line-height:1.35}header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}#state{font-size:12px;color:var(--muted);max-width:270px;text-align:right}.hero{background:var(--green);color:white;border-radius:12px;padding:22px 24px;margin-bottom:18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.hero h2{font-size:23px;margin:6px 0}.hero p{color:#e5eee8}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.07em;color:#e5d4ad}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:11px;overflow:hidden}.panel-head{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line)}.count{font-size:12px;color:var(--muted)}.item{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.item:last-child{border-bottom:0}.date{background:var(--paper);border-radius:8px;min-width:50px;max-width:85px;flex-shrink:0;overflow-wrap:anywhere;text-align:center;padding:6px 4px;color:var(--green);font-size:12px;font-weight:600;line-height:1.25}.date b{display:block;font-size:21px}.body{flex:1;min-width:0;overflow-wrap:anywhere}.meta{color:var(--muted);font-size:12px;margin-bottom:3px}.details{font-size:14px;color:#4f5c55;margin-top:3px;white-space:pre-line}.tag{border-radius:5px;background:#edf3ee;color:#315b43;font-size:11px;padding:3px 7px;display:inline-block;margin-top:6px;font-weight:600}.tag.planned{background:#f8eddb;color:#815415}a{color:#315d42;text-decoration:underline;text-underline-offset:3px;font-weight:600}a:focus-visible{outline:2px solid #b87524;outline-offset:3px}.hero a{background:#fff;color:var(--green);padding:10px 15px;border-radius:7px;text-decoration:none;white-space:nowrap}.item a{display:inline-block;font-size:13px;margin-top:6px}.wide{grid-column:1/-1}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.news-grid .item{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.news-grid .item:last-child{border-bottom:1px solid var(--line)}.empty{padding:16px;color:var(--muted)}.alert{padding:12px;background:#fff4db;color:#714c14;border:1px solid #e8c994;border-radius:8px;margin:0 0 15px;font-size:13px}.measure{font-size:11px;color:var(--muted);text-align:right;margin-top:12px}@media(max-width:680px){main{padding:12px 8px}header{align-items:flex-start;flex-direction:column;gap:4px}#state{text-align:left}.layout{grid-template-columns:1fr;gap:12px}.hero{grid-template-columns:1fr;padding:16px}.hero a{justify-self:start}.news-grid{grid-template-columns:1fr}.news-grid .item{border-right:0}.hero h2{font-size:20px}}
+
+.entry-image{margin:0;flex:0 0 124px;max-width:36%;min-width:0}
+.entry-image a{display:block!important;background:transparent!important;padding:0!important;margin:0!important;border-radius:0!important;white-space:normal!important}
+.entry-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f5f7f3}
+.entry-image figcaption{font-size:11px;line-height:1.35;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.hero .entry-image{max-width:220px;margin-top:12px}
+.hero .entry-image figcaption{color:#e5eee8}
+@media(max-width:680px){.entry-image{flex-basis:100px;max-width:34%}.hero .entry-image{max-width:45%}}
+@media(max-width:320px){.item{flex-wrap:wrap}.item .body{flex-basis:65%}.item .entry-image{flex-basis:100%;max-width:160px;margin-left:auto}}
+</style></head><body><main><header><h1>Carcassonne versenyélet</h1><div id="state" role="status" aria-live="polite">Betöltés…</div></header><div id="notice"></div><div id="featured"></div><div class="layout"><section class="panel"><div class="panel-head"><h2>Következő versenyek</h2><span class="count" id="event-count"></span></div><div id="events"></div></section><section class="panel"><div class="panel-head"><h2>Legutóbbi eredmények</h2><span class="count" id="result-count"></span></div><div id="results"></div></section><section class="panel wide"><div class="panel-head"><h2>Hírek</h2><span class="count" id="news-count"></span></div><div id="news" class="news-grid"></div></section></div><div id="measure" class="measure"></div></main>
+<script>
+// Ide kerül a Google Táblázatok „Közzététel az interneten” CSV-linkje.
+const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRiIXtmMxQqkE_xOBfApxir8GhsB2Gzn_EtMmGmXoyAkl5lVMx2F4A0ZCk-Mg1WcxoX36TC2QS08QuV/pub?gid=0&single=true&output=csv';
+const SAMPLE_URL = 'tartalom.csv';
+const $=id=>document.getElementById(id); const start=performance.now();
+const required=['tipus','datum','cim','leiras','allapot','link','gomb','kiemelt','aktiv'];
+function parseCSV(input){let text=input.replace(/^\uFEFF/,''), out=[], row=[], field='', quoted=false; for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else quoted=false;}else field+=c;}else if(c==='"'&&field===''){quoted=true;}else if(c===','){row.push(field);field='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);out.push(row);row=[];field='';}else field+=c;}if(quoted)throw Error('Érvénytelen CSV');if(field||row.length){row.push(field);out.push(row);}const head=(out.shift()||[]).map(s=>s.trim().toLowerCase());if(!required.every(k=>head.includes(k)))throw Error('Hiányzó oszlopok');return out.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(head.map((k,i)=>[k,(r[i]||'').trim()])));}
+function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
+function safeLink(r){try{let u=new URL(r.link);if(!['http:','https:'].includes(u.protocol))return null;let a=el('a','',r.gomb||'Részletek');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
+function dateParts(s){let m=s.match(/^(\d{4})[-./]\s*(\d{1,2})[-./]\s*(\d{1,2})\.?$/);if(!m)return null;let d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?d:null;}
+function dateShort(s){let d=dateParts(s);return d?new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'short',day:'numeric'}).format(d):s;}
+function yes(x){return ['igen','1','true','x'].includes(x.toLowerCase());}
+
+function makeImage(r){
+  if(!r.kep)return null;
+  let url,src;
+  try {
+    url=new URL(r.kep);
+    if(url.protocol!=='https:')return null;
+    src=url.href;
+    if(url.hostname==='drive.google.com'){
+      const id=url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/)?.[1]||url.searchParams.get('id');
+      if(!id||! /^[A-Za-z0-9_-]+$/.test(id))return null;
+      const thumbnail=new URL('https://drive.google.com/thumbnail');
+      thumbnail.searchParams.set('id',id);
+      thumbnail.searchParams.set('sz','w1200');
+      if(url.searchParams.has('resourcekey'))thumbnail.searchParams.set('resourcekey',url.searchParams.get('resourcekey'));
+      src=thumbnail.href;
+    }
+  }catch{return null;}
+  const figure=el('figure','entry-image');
+  const link=el('a'); link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+  const img=el('img');img.alt=r.kep_alt||r.kep_alairas||r.cim||'Illusztráció';img.loading='lazy';img.decoding='async';
+  img.onerror=()=>figure.remove();
+  link.append(img);figure.append(link);
+  if(r.kep_alairas)figure.append(el('figcaption','',r.kep_alairas));
+  img.src=src;
+  return figure;
+}
+
+function renderItem(r,type){let item=el('article','item');if(type==='verseny'){let d=dateParts(r.datum);let date=el('div','date');if(d){date.append(el('span','',new Intl.DateTimeFormat('hu-HU',{month:'short'}).format(d)),el('b','',String(d.getDate())));}else date.textContent=r.datum||'TBA';item.append(date);}let b=el('div','body');if(type!=='verseny'&&r.datum)b.append(el('div','meta',dateShort(r.datum)));b.append(el('h3','',r.cim));if(r.leiras)b.append(el('p','details',r.leiras));if(r.allapot)b.append(el('span','tag'+(/terv|egyeztet/i.test(r.allapot)?' planned':''),r.allapot));let a=safeLink(r);if(a)b.append(document.createElement('br'),a);item.append(b);const figure=makeImage(r);if(figure)item.append(figure);return item;}
+function sortDate(a,b,asc){let x=dateParts(a.datum)?.getTime(),y=dateParts(b.datum)?.getTime();if(x==null)return y==null?0:1;if(y==null)return -1;return asc?x-y:y-x;}
+function render(data){let rows=data.filter(r=>yes(r.aktiv)&&r.cim);let featured=rows.find(r=>yes(r.kiemelt));$('featured').replaceChildren();if(featured){let hero=el('article','hero'),body=el('div');body.append(el('div','eyebrow',featured.allapot||'Kiemelt aktualitás'),el('h2','',featured.cim));if(featured.leiras)body.append(el('p','',featured.leiras));const figure=makeImage(featured);if(figure)body.append(figure);hero.append(body);let a=safeLink(featured);if(a)hero.append(a);$('featured').append(hero);}for(let [type,id,limit] of [['verseny','events',6],['eredmeny','results',4],['hir','news',6]]){let arr=rows.filter(r=>r.tipus.toLowerCase()===type).sort((a,b)=>sortDate(a,b,type==='verseny'));let section=$(id);section.replaceChildren();let visible=arr.slice(0,limit);visible.forEach(r=>section.append(renderItem(r,type)));if(!visible.length)section.append(el('p','empty','Jelenleg nincs megjeleníthető bejegyzés.'));$(({events:'event',results:'result',news:'news'})[id]+'-count').textContent=arr.length>limit?`${limit} / ${arr.length}`:'';}}
+async function load(){let live=Boolean(CSV_URL);try{const rsp=await fetch(live?CSV_URL:SAMPLE_URL,{credentials:'omit',signal:AbortSignal.timeout(10000)});if(!rsp.ok)throw Error('HTTP '+rsp.status);let rows=parseCSV(await rsp.text());render(rows);$('state').textContent=live?'Aktuális táblázatos tartalom':'Próbaoldal · mintaadatok';$('notice').append(el('div','alert','Próbaoldal: a 2027-es versenyinformációk szemléltető jellegűek, nem hivatalos kiírások.'));}catch(e){$('state').textContent='Az adatok nem elérhetők';$('notice').append(el('div','alert','Nem sikerült betölteni a tartalmat. Ellenőrizd a CSV-linket és a közzétételt, majd frissítsd az oldalt.'));render([]);console.error(e);}finally{$('measure').textContent=`Tesztmérés: adatbetöltés és megjelenítés ${Math.round(performance.now()-start)} ms (a Google Sites kerete nélkül).`;}}
+load();
+</script></body></html>
