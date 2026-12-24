@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magyar Carcassonne – főoldalteszt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#31583c;--deep:#254532;--ink:#262d27;--muted:#656c60;--line:#d7ded3;--paper:#f0f3ed;--red:#99362e}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.48 "Frank Ruhl Libre",Georgia,serif}main{max-width:1450px;margin:0 auto;padding:10px 24px 24px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px;align-items:start}.sidebar{min-width:0;display:grid;gap:26px}h1,h2,h3,p,figure{margin:0}a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--red)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #9a6b30;outline-offset:3px}.section-title{font-size:30px;font-weight:600;line-height:1.15;color:var(--deep);border-bottom:3px solid var(--green);padding:4px 0 11px;margin:0 0 18px}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:23px;row-gap:25px}.news{min-width:0;display:flex;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);padding-bottom:18px}.news-image{margin:0 0 11px}.news-image a{display:block}.news-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f4f5f2}.news-image figcaption{font-size:13px;color:var(--muted);line-height:1.35;margin-top:3px}.news time{color:var(--muted);font-size:13px;letter-spacing:.015em;margin-bottom:4px}.news h3{font-size:22px;font-weight:600;line-height:1.18;color:var(--green);margin-bottom:9px;overflow-wrap:anywhere}.news h3 a{color:inherit;text-decoration:none}.news h3 a:hover{text-decoration:underline;color:var(--red)}.news p{font-size:16px;line-height:1.48;white-space:pre-line;overflow-wrap:anywhere;margin-bottom:10px}.read-more{font-size:15px;align-self:flex-start;margin-top:auto;font-weight:600;text-decoration:none;border-bottom:1px solid #8da78f}.read-more:hover{border-color:var(--red)}.load-more{display:block;width:100%;text-align:right;background:var(--green);color:white;border:0;padding:7px 13px;font-size:16px;font-weight:600;line-height:1.3;margin-top:15px}.load-more:hover{background:#244833}.load-more[hidden]{display:none}.side-section{border:1px solid var(--line);min-width:0}.side-section>.section-title{padding:10px 14px;margin:0;font-size:27px}.category-title{font-size:17px;font-weight:600;color:var(--deep);text-align:left;background:var(--paper);padding:8px 13px;line-height:1.25;border-top:1px solid var(--line);border-bottom:1px solid var(--line);letter-spacing:.025em}.category:first-child .category-title{border-top:0}.event{display:grid;grid-template-columns:57px minmax(0,1fr);gap:11px;padding:12px 12px;border-bottom:1px solid var(--line);align-items:start}.event:last-child{border-bottom:0}.datebox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:53px;padding:6px 3px;background:#e6eee3;color:var(--deep);border-top:3px solid #4d7451;font-family:inherit;font-weight:700;font-size:14px;line-height:1.14;overflow-wrap:anywhere}.datebox .day{font-size:24px;line-height:1.05}.datebox .year{font-size:11px;font-weight:500;line-height:1.1;margin-top:2px}.results .datebox{background:#f1f0e9;border-color:#a29d78;color:#56543a}.event h3{color:var(--deep);font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.event h3 a{color:inherit;text-decoration:none}.event h3 a:hover{text-decoration:underline;color:var(--red)}.event .meta{font-size:14px;color:var(--muted);line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.event .winner{font-size:15px;line-height:1.3;margin-top:5px}.event .status{font-size:13px;font-weight:600;line-height:1.25;margin-top:6px;color:var(--muted);display:block}.status.running{color:#21683f}.status.registration{color:#963e1f}.event .event-links{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:14px;line-height:1.3}.side-section .load-more{margin-top:0}.empty,.error{font-size:15px;color:var(--muted);padding:13px}.error{color:#85372b;background:#fff7ef}.news-section .error{border:1px solid var(--line)}.retry{background:none;border:0;color:var(--green);text-decoration:underline;padding:0 4px}.loading{color:var(--muted);font-size:15px;padding:10px 0}
+@media(min-width:1051px){.news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:751px) and (max-width:1050px){main{padding:8px 15px 20px}.layout{gap:20px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 17px}.news h3{font-size:21px}}
+@media(max-width:750px){main{padding:8px 13px 20px}.layout{grid-template-columns:minmax(0,1fr);gap:24px}.sidebar{display:contents}.upcoming{order:0}.news-section{order:1}.results{order:2}.section-title{font-size:26px}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 15px}.news h3{font-size:21px}.news-image img{aspect-ratio:4/3}.side-section>.section-title{font-size:24px}}
+@media(max-width:470px){.news-grid{grid-template-columns:minmax(0,1fr)}.news-image img{width:100%;max-height:300px;aspect-ratio:auto;object-fit:contain}.news h3{font-size:23px}.news p{font-size:17px}.event{grid-template-columns:57px minmax(0,1fr)}}
+</style>
+</head>
+<body><main>
+<div class="layout">
+<section class="news-section" aria-labelledby="news-title">
+<h1 class="section-title" id="news-title">Legfrissebb hírek</h1>
+<div id="news" class="news-grid" aria-live="polite"><p class="loading">Hírek betöltése…</p></div>
+<button id="more-news" class="load-more" type="button" hidden>Korábbi hírek ↓</button>
+</section>
+<aside class="sidebar" aria-label="Versenynaptár és eredmények">
+<section class="side-section upcoming" aria-labelledby="events-title">
+<h2 class="section-title" id="events-title">Versenyek</h2>
+<div id="events" aria-live="polite"><p class="empty">Versenyek betöltése…</p></div>
+<button id="more-events" class="load-more" type="button" hidden>Még több verseny ↓</button>
+</section>
+<section class="side-section results" aria-labelledby="results-title">
+<h2 class="section-title" id="results-title">Eredmények</h2>
+<div id="results" aria-live="polite"><p class="empty">Eredmények betöltése…</p></div>
+<button id="more-results" class="load-more" type="button" hidden>Még több eredmény ↓</button>
+</section>
+</aside>
+</div></main>
+<script>
+'use strict';
+const base='https://docs.google.com/spreadsheets/d/e/2PACX-1vRiIXtmMxQqkE_xOBfApxir8GhsB2Gzn_EtMmGmXoyAkl5lVMx2F4A0ZCk-Mg1WcxoX36TC2QS08QuV/pub';
+const NEWS_URL=base+'?gid=0&single=true&output=csv', EVENTS_URL=base+'?gid=914121160&single=true&output=csv';
+const $=id=>document.getElementById(id);
+const groups=['Hazai nyílt versenyek','MC levelező versenyek','Nemzetközi versenyek'];
+const months=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const shortMonths=['JAN.','FEBR.','MÁRC.','ÁPR.','MÁJ.','JÚN.','JÚL.','AUG.','SZEPT.','OKT.','NOV.','DEC.'];
+function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function yes(x){return /^(igen|true|1|x)$/i.test((x||'').trim())}
+function parseCSV(input,required){const text=input.replace(/^\uFEFF/,'');let rows=[],row=[],field='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else q=false}else field+=c}else if(c==='"'&&field==='')q=true;else if(c===','){row.push(field);field=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);rows.push(row);row=[];field=''}else field+=c}if(q)throw Error('Érvénytelen CSV');if(field||row.length){row.push(field);rows.push(row)}const heads=(rows.shift()||[]).map(x=>x.trim().toLowerCase());if(!required.every(x=>heads.includes(x)))throw Error('Hiányzó oszlopok: '+required.filter(x=>!heads.includes(x)).join(', '));return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(heads.map((k,i)=>[k,(r[i]||'').trim()])))}
+function dateInfo(s=''){let t=s.trim();if(!t)return null;let m=t.match(/^(\d{4})[.\-/]\s*(\d{1,2})(?:[.\-/]\s*(\d{1,2}))?\s*\.?$/);let y,mo,d,season;if(m){y=+m[1];mo=+m[2];d=m[3]?+m[3]:null}else{m=t.match(/^(\d{4})\.?\s+(\p{L}+)\.?$/u);if(m){y=+m[1];mo=months.indexOf(m[2].toLowerCase())+1||({tavasz:3,nyár:6,ősz:9,tél:12})[m[2].toLowerCase()];if(!months.includes(m[2].toLowerCase()))season=m[2];d=null}else if(/^\d{4}\.?$/.test(t)){y=parseInt(t,10);mo=1;season='';d=null}else return null}if(!mo||mo<1||mo>12||(d!==null&&(d<1||d>new Date(y,mo,0).getDate())))return null;return {y,m:mo,d,season,sort:y*10000+mo*100+(d||1),end:y*10000+mo*100+(d||new Date(y,mo,0).getDate())}}
+function dateText(s){let p=dateInfo(s);if(!p)return s||'';if(p.season!==undefined)return p.y+'.'+(p.season?' '+p.season:'');return p.y+'. '+months[p.m-1]+(p.d?' '+p.d+'.':'')}
+function fullDate(r){let a=dateText(r.kezdo_datum),b=dateText(r.veg_datum);return b&&b!==a?a+' – '+b:a||b}
+function url(raw){try{let u=new URL(raw);return ['https:','http:'].includes(u.protocol)?u:null}catch{return null}}
+function link(raw,txt,cls=''){let u=url(raw);if(!u)return null;let a=el('a',cls,txt);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}
+function picture(r){let u=url(r.kep);if(!u)return null;let src=u.href;if(u.hostname==='drive.google.com'){let id=u.pathname.match(/^\/file\/d\/([\w-]+)(?:\/|$)/)?.[1]||u.searchParams.get('id');if(!id||!/^[-\w]+$/.test(id))return null;let thumb=new URL('https://drive.google.com/thumbnail');thumb.searchParams.set('id',id);thumb.searchParams.set('sz','w1200');if(u.searchParams.has('resourcekey'))thumb.searchParams.set('resourcekey',u.searchParams.get('resourcekey'));src=thumb.href}let f=el('figure','news-image'),img=el('img');img.alt=r.kep_alt||r.kep_alairas||r.cim;img.loading='lazy';img.decoding='async';img.onerror=()=>f.remove();let a=link(r.link||r.kep,'');if(a){a.append(img);f.append(a)}else f.append(img);if(r.kep_alairas)f.append(el('figcaption','',r.kep_alairas));img.src=src;return f}
+let news=[],events=[],results=[],newsLimit=6,eventLimit=3,resultLimit=3;
+function newsItem(r){let item=el('article','news');let img=picture(r);if(img)item.append(img);if(r.datum){let t=el('time','',dateText(r.datum));if(/^\d{4}-\d{2}-\d{2}$/.test(r.datum))t.dateTime=r.datum;item.append(t)}let h=el('h3'),a=link(r.link,r.cim);if(a)h.append(a);else h.textContent=r.cim;item.append(h);if(r.leiras)item.append(el('p','',r.leiras));let more=link(r.link,'Bővebben…','read-more');if(more)item.append(more);return item}
+function renderNews(){let root=$('news');root.replaceChildren(...news.slice(0,newsLimit).map(newsItem));if(!news.length)root.append(el('p','empty','Jelenleg nincs megjeleníthető hír.'));$('more-news').hidden=news.length<=newsLimit}
+function category(r){return yes(r.nemzetkozi)?2:yes(r.levelezo)?1:0}
+function status(r){return (r.statusz||'').toLowerCase().trim()}
+function finished(r){return /^(befejezett|lezárult|lezárt|véget ért)$/.test(status(r))}
+function running(r){return /^(folyamatban|zajlik)$/.test(status(r))}
+function registration(r){return /nevezhető|nevezés nyitva|regisztráció nyitva/i.test(status(r))}
+function eventDate(r,isResult){return isResult?(r.veg_datum||r.kezdo_datum):r.kezdo_datum}
+function dateBox(s){let p=dateInfo(s),e=el('div','datebox');if(!p){e.textContent=s||'—';return e}e.append(el('span','',p.season!==undefined?(p.season||'ÉV').toUpperCase():shortMonths[p.m-1]));if(p.d)e.append(el('span','day',String(p.d).padStart(2,'0')));e.append(el('span','year',String(p.y)));return e}
+function eventItem(r,isResult){let item=el('article','event'),b=el('div');item.append(dateBox(eventDate(r,isResult)));let h=el('h3'),a=link(r.link||r.cikk,r.cim);if(a)h.append(a);else h.textContent=r.cim;b.append(h);let date=fullDate(r);if(date)b.append(el('p','meta',date));if(r.helyszin)b.append(el('p','meta',r.helyszin));if(isResult&&r.gyoztes){let p=el('p','winner');p.append(document.createTextNode('Győztes: '),el('strong','',r.gyoztes));b.append(p)}if(!isResult){let label=running(r)?'Folyamatban':registration(r)?'Nevezés nyitva':r.statusz?(r.statusz[0].toUpperCase()+r.statusz.slice(1)):'',cls=running(r)?' running':registration(r)?' registration':'';if(label)b.append(el('span','status'+cls,label))}let links=el('div','event-links');let primary=link(r.link,r.gomb||(isResult?'Részletek':'Versenykiírás'));if(primary)links.append(primary);if(r.cikk&&r.cikk!==r.link){let second=link(r.cikk,'Beszámoló');if(second)links.append(second)}if(links.childElementCount)b.append(links);item.append(b);return item}
+function sideRender(data,id,limit,isResult){let root=$(id),hidden=false;root.replaceChildren();groups.forEach((g,i)=>{let subset=data.filter(r=>category(r)===i),sect=el('section','category');sect.append(el('h3','category-title',g.toUpperCase()));if(!subset.length)sect.append(el('p','empty',isResult?'Nincs megjeleníthető eredmény.':'Nincs meghirdetett verseny.'));else subset.slice(0,limit).forEach(r=>sect.append(eventItem(r,isResult)));if(subset.length>limit)hidden=true;root.append(sect)});$('more-'+id).hidden=!hidden}
+function renderEvents(){sideRender(events,'events',eventLimit,false);sideRender(results,'results',resultLimit,true)}
+function error(id,fn){let root=$(id),p=el('p','error','Az adatok egyelőre nem érhetők el. '),b=el('button','retry','Újrapróbálás');b.type='button';b.onclick=fn;p.append(b);root.replaceChildren(p)}
+async function fetchCSV(src,required){let response=await fetch(src,{credentials:'omit',signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('HTTP '+response.status);return parseCSV(await response.text(),required)}
+async function loadNews(){try{news=(await fetchCSV(NEWS_URL,['cim','datum','leiras','link','aktiv'])).filter(r=>yes(r.aktiv)&&r.cim).sort((a,b)=>(dateInfo(b.datum)?.sort||0)-(dateInfo(a.datum)?.sort||0));renderNews()}catch(e){console.error(e);error('news',loadNews)}}
+async function loadEvents(){try{let data=(await fetchCSV(EVENTS_URL,['cim','kezdo_datum','veg_datum','nemzetkozi','levelezo','nyilt','statusz','aktiv'])).filter(r=>yes(r.aktiv)&&r.cim);events=data.filter(r=>!finished(r)).sort((a,b)=>Number(running(b))-Number(running(a))||(dateInfo(a.kezdo_datum)?.sort||99999999)-(dateInfo(b.kezdo_datum)?.sort||99999999));results=data.filter(finished).sort((a,b)=>(dateInfo(eventDate(b,true))?.end||0)-(dateInfo(eventDate(a,true))?.end||0));renderEvents()}catch(e){console.error(e);error('events',loadEvents);error('results',loadEvents)}}
+$('more-news').onclick=()=>{let root=$('news'),prior=newsLimit;newsLimit+=10;news.slice(prior,newsLimit).forEach(r=>root.append(newsItem(r)));$('more-news').hidden=news.length<=newsLimit};
+$('more-events').onclick=()=>{eventLimit+=3;sideRender(events,'events',eventLimit,false)};
+$('more-results').onclick=()=>{resultLimit+=3;sideRender(results,'results',resultLimit,true)};
+loadNews();loadEvents();
+</script></body></html>
