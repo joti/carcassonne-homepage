@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Magyar Carcassonne válogatott mérkőzései</title>
+  <style>
+    body {
+      font-family: "Frank Ruhl Libre", Arial, sans-serif;
+      background: white;
+      margin: 0;
+      padding-left: 4px;
+      padding-right: 4px;
+      padding-top: 12px;
+      color: #111827;
+    }
+
+    h1 {
+      margin-bottom: 4px;
+    }
+
+	body,
+	.card {
+	  font-family: "Frank Ruhl Libre", Arial, sans-serif;
+	}
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .intro {
+	  background-color: white;
+	  font-family: "Frank Ruhl Libre", Arial, sans-serif;
+	  font-size: 17px;
+	  line-height: 1.5;
+    }
+
+    .introfooter {
+	  font-family: "Frank Ruhl Libre", Arial, sans-serif;
+	  font-size: 14px;
+    }
+
+	.filters {
+	  display: flex;
+	  gap: 24px;
+	  margin: 12px 0 20px;
+	  flex-wrap: wrap;
+	  align-items: center;
+	}
+
+	.filters select,
+	.filters input {
+	  box-sizing: border-box;
+      padding: 8px 10px;
+	  border: 1px solid #d1d5db;
+	  border-radius: 8px;
+	  font-family: "Frank Ruhl Libre", Arial, sans-serif;
+	  font-size: 15px;
+	}
+
+	.view-toggle {
+	  display: flex;
+	  border: 1px solid #d1d5db;
+	  border-radius: 10px;
+	  overflow: hidden;
+	  height: 38px;
+	}
+
+	.view-toggle button {
+	  border: none;
+	  background: #fff;
+	  padding: 0 14px;
+	  font-size: 14px;
+	  cursor: pointer;
+	  color: #4b5563;
+	  transition: 0.15s;
+	  font-family: "Frank Ruhl Libre", Arial, sans-serif;
+	  font-size: 15px;
+	}
+
+	.view-toggle button:hover {
+	  background: #f3f4f6;
+	}
+
+	.view-toggle button.active {
+	  background: #2563eb;
+	  color: white;
+	}
+
+	@media (max-width: 700px) {
+
+	  .view-toggle {
+		width: 100%;
+	  }
+
+	  .view-toggle button {
+		flex: 1;
+	  }
+	}
+
+	.filter-checkbox {
+	  display: inline-flex;
+	  align-items: center;
+	  gap: 8px;
+	  white-space: nowrap;
+	
+	  font-family: "Frank Ruhl Libre", Arial, sans-serif;
+	  font-size: 15px;
+	  color: #4b5563;
+	}
+	
+	.filter-checkbox input {
+	  margin: 0;
+	  width: 16px;
+	  height: 16px;
+	  flex-shrink: 0;
+	}
+	
+	@media (max-width: 700px) {
+	
+	  .filters {
+	    flex-direction: column;
+	    align-items: stretch;
+	  }
+
+	  .filters select,
+	  .filters input[type="text"] {
+  	    width: 100%;
+	  }	
+	
+	  .filter-checkbox {
+	    width: 100%;
+	    justify-content: flex-start;
+	    padding-left: 2px;
+	  }
+	}
+	
+	.summary {
+	  display: grid;
+	  grid-template-columns: repeat(3, minmax(260px, 356px));
+	  justify-content: start;	  
+	  gap: 10px;
+	  margin: 10px 0 20px;
+	}
+
+	.summary-card {
+	  display: flex;
+	  align-items: center;
+	  gap: 16px;
+	  background: white;
+	  border: 1px solid #e5e7eb;
+	  border-radius: 14px;
+	  padding: 18px 20px;
+	  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+	}
+
+	.summary-icon-circle {
+	  width: 56px;
+	  height: 56px;
+	  border-radius: 50%;
+	  display: flex;
+	  align-items: center;
+	  justify-content: center;
+	  flex-shrink: 0;
+	}
+
+	.summary-icon-circle .stat-icon {
+	  width: 28px;
+	  height: 28px;
+	}
+
+	.match-bg { background: #eaf1ff; }
+	.duel-bg { background: #e8f7ed; }
+	.game-bg { background: #f1eaff; }
+
+	.summary-title {
+	  font-size: 13px;
+	  font-weight: 700;
+	  color: #6b7280;
+	  text-transform: uppercase;
+	  letter-spacing: 0.04em;
+	}
+
+	.summary-main {
+	  font-size: 24px;
+	  font-weight: 700;
+	  margin-top: 2px;
+	  color: #111827;
+	}
+
+	.summary-detail {
+	  font-size: 14px;
+	  color: #6b7280;
+	  margin-top: 2px;
+	}
+
+	@media (max-width: 700px) {
+	  .summary {
+		grid-template-columns: 1fr;
+	  }
+	}
+
+	.stat-icon {
+	  width: 16px;
+	  height: 16px;
+	  stroke-width: 2.2;
+	  flex-shrink: 0;
+	}
+
+	.match-icon {
+	  color: #2563eb;
+	}
+
+	.duel-icon {
+	  color: #16a34a;
+	}
+
+	.game-icon {
+	  color: #7c3aed;
+	}
+
+
+	.first-year {
+	  margin-top: 0;
+	}
+
+	.year-header {
+	  display: flex;
+	  align-items: center;
+	  gap: 22px;
+	  margin-bottom: 14px;
+	  margin-top: 24px;
+	  flex-wrap: wrap;
+	}
+	
+	.first-year .year-header {
+	  margin-top: 36px;
+	}	
+
+	.year {
+	  font-size: 28px;
+	  font-weight: 700;
+	  line-height: 1;
+	  flex-shrink: 0;
+	}
+
+	.year-summary {
+	  margin-top: 6px;
+	  margin-bottom: 14px;
+	  display: flex;
+	  align-items: center;
+	  gap: 22px;
+	  flex-wrap: wrap;
+	  position: relative;
+	  top: 4px;
+	  color: #6b7280;
+	  font-size: 14px;
+	  line-height: 1.55;
+	}
+
+	.year-summary-line {
+	  display: flex;
+	  align-items: center;
+	  gap: 7px;
+	}
+
+	@media (max-width: 700px) {
+
+	  .year-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	  }
+
+	  .year-summary {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+	  }
+	}
+
+	.year-stats {
+	  color: #6b7280;
+	  font-size: 14px;
+	}
+	
+    .matches {
+      display: grid;
+	  grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+	  transition: transform 0.15s ease;
+    }
+	
+	.card:hover {
+	  transform: translateY(-3px);
+	}
+	
+	.card-vb {
+      border: 2px solid #3b82f6;
+	  border-top: 6px solid #3b82f6;
+	}
+
+	.card-eb {
+      border: 2px solid #7dd3fc;
+      border-top: 6px solid #7dd3fc;
+	}
+
+	.card-friendly {
+	  border: 2px solid #d1d5db;
+	  border-top: 6px solid #d1d5db;
+	}	
+
+	.card {
+	  position: relative;
+	}
+
+	.stream-icons {
+	  position: absolute;
+	  top: 16px;
+	  right: 10px;
+	  display: flex;
+	  flex-direction: column;
+	  gap: 4px;
+	}
+
+	.stream-link {
+	  width: 22px;
+	  height: 16px;
+	  border-radius: 4px;
+	  background: #ef4444;
+	  color: white;
+	  display: inline-flex;
+	  align-items: center;
+	  justify-content: center;
+	  text-decoration: none;
+	  box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+	}
+
+	.stream-link svg {
+	  width: 12px;
+	  height: 12px;
+	  stroke-width: 3;
+	  fill: none;
+	}
+
+	.stream-link:hover {
+	  filter: brightness(90%);
+	}
+
+    .opponent {
+      font-size: 18px;
+      font-weight: bold;
+	  padding-right: 28px;
+    }
+
+	.flag {
+	  width: 18px;
+	  height: 12px;
+	  object-fit: cover;
+	  border-radius: 2px;
+	  margin-right: 6px;
+	  vertical-align: -1px;
+	  box-shadow: 0 0 0 1px #cfd4dc;
+	}
+	
+    .meta {
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .score {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .win { color: #15803d; }
+    .loss { color: #dc2626; }
+    .draw { color: #ca8a04; }
+
+    .duel {
+      display: grid;
+	  grid-template-columns: minmax(0, 0.9fr) 28px minmax(0, 0.9fr);
+      gap: 5px;
+      align-items: center;
+      font-size: 12px;
+      margin: 4px 0;
+    }
+
+	.player {
+	  padding: 4px 5px;
+	  border-radius: 5px;
+	  overflow: hidden;
+	  text-overflow: ellipsis;
+	  white-space: nowrap;
+	}
+
+    .player-win {
+      background: #dcfce7;
+    }
+
+    .player-loss {
+      background: #fee2e2;
+    }
+	
+	.opp-player {
+	  background: #f3f4f6;
+	  padding: 3px 4px;
+	  border-radius: 5px;
+
+	  overflow: hidden;
+	  text-overflow: ellipsis;
+	  white-space: nowrap;
+	}
+
+    .duel-score {
+      text-align: center;
+      font-weight: bold;
+    }
+	
+	.duel-link {
+	  color: inherit;
+	  text-decoration: none;
+	  cursor: pointer;
+	}
+
+	.duel-link:hover {
+	  opacity: 0.7;
+	}	
+	
+	.hidden-mobile-card {
+	  display: none;
+	}
+	
+	.hidden-mobile-year {
+	  display: none;
+	}	
+
+	.show-more-button {
+	  margin: 14px auto 24px;
+	  padding: 9px 14px;
+	  border: 1px solid #d1d5db;
+	  border-radius: 999px;
+	  background: white;
+	  cursor: pointer;
+	  font-family: "Frank Ruhl Libre", Arial, sans-serif;
+	  font-size: 15px;
+	  color: #4b5563;
+	  display: block;
+	}
+
+	.show-more-button:hover {
+	  background: #f3f4f6;
+	}	
+
+	@media (max-width: 700px) {
+	  .matches {
+		grid-template-columns: 1fr;
+		padding-left: 10%;
+		padding-right: 10%;
+	  }
+
+	  .card {
+		width: 94%;
+	  }
+
+	  .show-more-button {
+		width: fit-content;
+	  }
+	}
+
+  </style>
+</head>
+<body>
+  <div id="intro" class="intro"></div>
+  <div class="filters">
+    <select id="opponentFilter">
+      <option value="">Minden ellenfél</option>
+    </select>
+
+    <input id="playerFilter" type="text" placeholder="Játékos keresése...">
+
+	<div class="view-toggle">
+	  <button id="fullMatchesBtn" class="active" type="button">
+		Csapat nézet
+	  </button>
+
+	  <button id="duelsOnlyBtn" type="button">
+		Játékos nézet
+	  </button>
+	</div>
+	<label class="filter-checkbox">
+	  <input id="groupByYear" type="checkbox" checked>
+	  Év szerinti bontás
+	</label>	
+	<label class="filter-checkbox">
+	  <input id="includeFriendly" type="checkbox" checked>
+	  Barátságos mérkőzések is
+	</label>	
+  </div>
+  <div id="summary" class="summary"></div>
+
+  <div id="app">Betöltés...</div>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    const app = document.getElementById("app");
+
+	let allRows = [];
+	let duelOnlyMode = false;
+	let groupByYear = true;
+	let includeFriendly = true;
+
+	const MOBILE_CARD_LIMIT = 7;
+
+	function isMobileView() {
+	  return window.innerWidth <= 700;
+	}
+
+	function normalizeCountry(country) {
+	  if (country === "RCP") {
+		return "Oroszország";
+	  }
+	  if (country === "Tutejšyja") {
+		return "Fehéroroszország";
+	  }
+
+	  return country;
+	}
+
+	function applyFilters() {
+	  const opponent = document.getElementById("opponentFilter").value;
+	  const player = document.getElementById("playerFilter").value.toLowerCase();
+	  const onlyPlayerDuels = duelOnlyMode;
+
+	  let filteredRows;
+
+	  groupByYear = document.getElementById("groupByYear").checked;
+	  includeFriendly = document.getElementById("includeFriendly").checked;
+
+	  const exactPlayerMatch =
+  	    player &&
+	    allRows.some(row =>
+		  row.hu_player.toLowerCase() === player ||
+		  row.opp_player.toLowerCase() === player
+	    );
+
+	  if (player && !onlyPlayerDuels) {
+		const matchingMatchKeys = new Set(
+		  allRows
+			.filter(row => {
+			  const opponentOk =
+				!opponent || normalizeCountry(row.opponent) === opponent;
+
+			  const playerOk =
+			    (exactPlayerMatch
+				  ? row.hu_player.toLowerCase() === player ||
+				    row.opp_player.toLowerCase() === player
+
+  				  : row.hu_player.toLowerCase().includes(player) ||
+	  			    row.opp_player.toLowerCase().includes(player)
+			    );
+
+			  const competitionOk =
+				includeFriendly || row.competition !== "-";
+
+			  return opponentOk && playerOk && competitionOk;
+			})
+			.map(row => `${row.year}-${row.match_no}`)
+		);
+
+		filteredRows = allRows.filter(row => {
+		  const matchKey = `${row.year}-${row.match_no}`;
+
+		  const opponentOk =
+			!opponent || normalizeCountry(row.opponent) === opponent;
+
+		  const competitionOk =
+			includeFriendly || row.competition !== "-";
+
+		  return opponentOk && matchingMatchKeys.has(matchKey) && competitionOk;
+		});
+
+	  } else {
+		filteredRows = allRows.filter(row => {
+		  const opponentOk =
+			!opponent || normalizeCountry(row.opponent) === opponent;
+
+		  const playerOk =
+		    !player ||
+
+		    (exactPlayerMatch
+			  ? row.hu_player.toLowerCase() === player ||
+			    row.opp_player.toLowerCase() === player
+
+			  : row.hu_player.toLowerCase().includes(player) ||
+			    row.opp_player.toLowerCase().includes(player)
+		    );
+
+		  const competitionOk =
+			includeFriendly || row.competition !== "-";
+
+		  return opponentOk && playerOk && competitionOk;
+		});
+	  }
+
+	  renderSummary(filteredRows);
+	  
+	  if (groupByYear) {
+		  render(groupData(filteredRows));
+	  } else {
+		  renderWithoutYears(filteredRows);
+	  }	  
+	}
+
+	function countMatchesForCountry(country) {
+	  const matchKeys = new Set();
+
+	  allRows.forEach(row => {
+		if (normalizeCountry(row.opponent) === country) {
+		  matchKeys.add(`${row.year}-${row.match_no}`);
+		}
+	  });
+	  return matchKeys.size;
+	}
+
+	function fillOpponentFilter(rows) {
+	  const select = document.getElementById("opponentFilter");
+
+	  const opponents = [...new Set(rows.map(r => normalizeCountry(r.opponent)))]
+		.filter(Boolean)
+		.sort((a, b) => a.localeCompare(b, "hu"));
+
+	  opponents.forEach(opponent => {
+		const option = document.createElement("option");
+		const matchCount = countMatchesForCountry(opponent);
+
+		option.value = opponent;
+		option.textContent = `${opponent} (${matchCount})`;		
+		
+		select.appendChild(option);
+	  });
+
+	  select.addEventListener("change", applyFilters);
+	  document.getElementById("playerFilter").addEventListener("input", applyFilters);
+
+	  document.getElementById("groupByYear").addEventListener("change", e => {
+	    groupByYear = e.target.checked;
+	    applyFilters();
+	  });
+
+	  document.getElementById("includeFriendly").addEventListener("change", e => {
+	    includeFriendly = e.target.checked;
+	    applyFilters();
+	  });
+
+	  const fullMatchesBtn = document.getElementById("fullMatchesBtn");
+  	  const duelsOnlyBtn = document.getElementById("duelsOnlyBtn");
+
+	  fullMatchesBtn.addEventListener("click", () => {
+		  duelOnlyMode = false;
+
+		  fullMatchesBtn.classList.add("active");
+		  duelsOnlyBtn.classList.remove("active");
+
+		  applyFilters();
+	  });
+
+	  duelsOnlyBtn.addEventListener("click", () => {
+		  duelOnlyMode = true;
+
+		  duelsOnlyBtn.classList.add("active");
+		  fullMatchesBtn.classList.remove("active");
+
+		  applyFilters();
+	  });
+	}
+
+
+	function renderIntro(rows) {
+	  const matchKeys = new Set(rows.map(r => `${r.year}-${r.match_no}`));
+	  const opponents = new Set(rows.map(r => normalizeCountry(r.opponent)).filter(Boolean));
+
+	  const continentCounts = {};
+
+	  opponents.forEach(country => {
+	    const continent = countryContinent(country);
+
+	    continentCounts[continent] =
+		  (continentCounts[continent] || 0) + 1;
+  	  });
+
+  	  const continentText = Object.entries(continentCounts)
+	    .map(([continent, count]) => {
+		  const label = {
+		    "Afrika": "afrikai",
+		    "Európa": "európai",
+		    "Ázsia": "ázsiai*",
+		    "Amerika": "amerikai",
+		    "Óceánia": "óceániai"
+  		  }[continent] || continent;
+
+		  return `${count} ${label}`;
+	    })
+	    .join(", ");
+
+	  document.getElementById("intro").innerHTML = `
+		<p>
+		  Magyarország csapata a 2020-as online csapat-világbajnokságon mutatkozott be,
+		  azóta összesen <strong>${matchKeys.size}</strong> meccset vívtunk, és
+		  <strong>${opponents.size}</strong> különböző ország/régió csapatával (${continentText}) mérkőztünk meg.
+		  Az alábbiakban az eddig elért eredményeink láthatóak.
+		</p>
+		<p class="introfooter">* Ausztrália csapatát is ide számítva, akik részt vesznek az Ázsia Kupán .
+		</p></br>
+	  `;
+	}
+
+	function renderSummary(rows) {
+	  const matches = {};
+
+	  rows.forEach(row => {
+		const key = `${row.year}-${row.match_no}`;
+
+		if (!matches[key]) {
+		  matches[key] = {
+			match_hu: Number(row.match_hu),
+			match_opp: Number(row.match_opp),
+			duels: []
+		  };
+		}
+
+		matches[key].duels.push({
+		  hu_score: Number(row.hu_score),
+		  opp_score: Number(row.opp_score)
+		});
+	  });
+
+	  const matchList = Object.values(matches);
+
+	  const matchWins = matchList.filter(m => m.match_hu > m.match_opp).length;
+	  const matchLosses = matchList.filter(m => m.match_hu < m.match_opp).length;
+	  const matchDraws = matchList.filter(m => m.match_hu === m.match_opp).length;
+
+	  const duels = matchList.flatMap(m => m.duels);
+
+	  const duelWins = duels.filter(d => d.hu_score > d.opp_score).length;
+	  const duelCount = duels.length;
+	  const duelWinRate = duelCount ? Math.round((duelWins / duelCount) * 100) : 0;
+
+	  const gameWins = duels.reduce((sum, d) => sum + d.hu_score, 0);
+	  const gameLosses = duels.reduce((sum, d) => sum + d.opp_score, 0);
+	  const gameCount = gameWins + gameLosses;
+	  const gameWinRate = gameCount ? Math.round((gameWins / gameCount) * 100) : 0;
+
+	  const matchDetails = [
+		`${matchWins} győzelem`,
+		`${matchLosses} vereség`
+	  ];
+
+	  if (matchDraws > 0) {
+		matchDetails.push(`${matchDraws} döntetlen`);
+	  }
+
+	  document.getElementById("summary").innerHTML = `
+		<div class="summary-card">
+		  <div class="summary-icon-circle match-bg">
+			<i data-lucide="trophy" class="stat-icon match-icon"></i>
+		  </div>
+		  <div>
+			<div class="summary-title">Mérkőzések</div>
+			<div class="summary-main">${matchList.length}</div>
+			<div class="summary-detail">${matchDetails.join(" · ")}</div>
+		  </div>
+		</div>
+
+		<div class="summary-card">
+		  <div class="summary-icon-circle duel-bg">
+		    <i data-lucide="swords" class="stat-icon duel-icon"></i>
+		  </div>		
+		  <div>
+			<div class="summary-title">Párharcok</div>
+		    <div class="summary-main">${duelCount}</div>
+  		    <div class="summary-detail">${duelWins} győzelem (${duelWinRate}%)</div>
+		  </div>
+		</div>
+
+		<div class="summary-card">
+		  <div class="summary-icon-circle game-bg">
+		    <i data-lucide="chart-column" class="stat-icon game-icon"></i>
+		  </div>		
+		  <div>
+			<div class="summary-title">Játszmák</div>
+		  <div class="summary-main">${gameCount}</div>
+		  <div class="summary-detail">${gameWins} győzelem (${gameWinRate}%)</div>
+		  </div>
+		</div>
+	  `;
+
+	  if (window.lucide) {
+		lucide.createIcons();
+	  }
+	}
+
+    function groupData(rows) {
+      const years = {};
+
+      rows.forEach(row => {
+        const year = row.year;
+        const matchKey = `${row.year}-${row.match_no}`;
+
+        if (!years[year]) years[year] = {};
+
+        if (!years[year][matchKey]) {
+          years[year][matchKey] = {
+            year: row.year,
+            match_no: row.match_no,
+            competition: row.competition,
+            date: row.date,
+            opponent: row.opponent,
+            match_hu: Number(row.match_hu),
+            match_opp: Number(row.match_opp),
+			stream_link_1: row.stream_link_1,
+			stream_link_2: row.stream_link_2,
+            duels: []
+          };
+        }
+
+        years[year][matchKey].duels.push({
+          duel_no: Number(row.duel_no),
+          hu_player: row.hu_player,
+          hu_score: Number(row.hu_score),
+          opp_score: Number(row.opp_score),
+          opp_player: row.opp_player,
+		  gamestats_link: row.gamestats_link
+        });
+      });
+
+      return years;
+    }
+
+	function competitionLabel(code) {
+	  if (code === "vb") return "WTCOC";
+	  if (code === "Eb") return "ETCOC";
+      if (code === "-") return "Barátságos m.";
+      return code;
+	}
+
+	function countryContinent(country) {
+
+	  const continents = {
+
+		"Afganisztán": "Ázsia",
+		"Albánia": "Európa",
+		"Algéria": "Afrika",
+		"Andorra": "Európa",
+		"Angola": "Afrika",
+		"Antigua és Barbuda": "Amerika",
+		"Argentína": "Amerika",
+		"Ausztrália": "Ázsia", // Ausztrália részt vesz az Ázsia Kupán
+		"Ausztria": "Európa",
+		"Azerbajdzsán": "Európa",
+
+		"Bahama-szigetek": "Amerika",
+		"Bahrein": "Ázsia",
+		"Banglades": "Ázsia",
+		"Barbados": "Amerika",
+		"Belgium": "Európa",
+		"Belize": "Amerika",
+		"Benin": "Afrika",
+		"Bhután": "Ázsia",
+		"Bissau-Guinea": "Afrika",
+		"Bolívia": "Amerika",
+		"Bosznia-Hercegovina": "Európa",
+		"Botswana": "Afrika",
+		"Brazília": "Amerika",
+		"Brunei": "Ázsia",
+		"Bulgária": "Európa",
+		"Burkina Faso": "Afrika",
+		"Burundi": "Afrika",
+
+		"Chile": "Amerika",
+		"Ciprus": "Európa",
+		"Costa Rica": "Amerika",
+		"Comore-szigetek": "Afrika",
+		"Csád": "Afrika",
+		"Csehország": "Európa",
+
+		"Dánia": "Európa",
+		"Dél-afrikai Köztársaság": "Afrika",
+		"Dél-Korea": "Ázsia",
+		"Dél-Szudán": "Afrika",
+		"Dominika": "Amerika",
+		"Dominikai Köztársaság": "Amerika",
+		"Dzsibuti": "Afrika",
+
+		"Ecuador": "Amerika",
+		"Egyenlítői-Guinea": "Afrika",
+		"Egyesült Arab Emírségek": "Ázsia",
+		"Egyesült Államok": "Amerika",
+		"Egyesült Királyság": "Európa",
+		"Egyiptom": "Afrika",
+		"Elefántcsontpart": "Afrika",
+		"Eritrea": "Afrika",
+		"Észtország": "Európa",
+		"Eswatini": "Afrika",
+		"Etiópia": "Afrika",
+
+		"Fehéroroszország": "Európa",
+		"Fidzsi": "Óceánia",
+		"Finnország": "Európa",
+		"Franciaország": "Európa",
+		"Fülöp-szigetek": "Ázsia",
+
+		"Gabon": "Afrika",
+		"Gambia": "Afrika",
+		"Ghána": "Afrika",
+		"Görögország": "Európa",
+		"Grenada": "Amerika",
+		"Grúzia": "Európa",
+		"Guatemala": "Amerika",
+		"Guinea": "Afrika",
+		"Guyana": "Amerika",
+
+		"Haiti": "Amerika",
+		"Hollandia": "Európa",
+		"Honduras": "Amerika",
+		"Hongkong": "Ázsia",
+		"Horvátország": "Európa",
+
+		"India": "Ázsia",
+		"Indonézia": "Ázsia",
+		"Irak": "Ázsia",
+		"Irán": "Ázsia",
+		"Írország": "Európa",
+		"Izland": "Európa",
+		"Izrael": "Ázsia",
+
+		"Jamaica": "Amerika",
+		"Japán": "Ázsia",
+		"Jemen": "Ázsia",
+		"Jordánia": "Ázsia",
+
+		"Kambodzsa": "Ázsia",
+		"Kamerun": "Afrika",
+		"Kanada": "Amerika",
+		"Katalónia": "Európa",
+		"Katar": "Ázsia",
+		"Kazahsztán": "Ázsia",
+		"Kelet-Timor": "Ázsia",
+		"Kenya": "Afrika",
+		"Kína": "Ázsia",
+		"Kirgizisztán": "Ázsia",
+		"Kiribati": "Óceánia",
+		"Kolumbia": "Amerika",
+		"Kongói Demokratikus Köztársaság": "Afrika",
+		"Közép-afrikai Köztársaság": "Afrika",
+		"Kuba": "Amerika",
+		"Kuvait": "Ázsia",
+
+		"Laosz": "Ázsia",
+		"Lengyelország": "Európa",
+		"Lettország": "Európa",
+		"Libanon": "Ázsia",
+		"Libéria": "Afrika",
+		"Líbia": "Afrika",
+		"Liechtenstein": "Európa",
+		"Litvánia": "Európa",
+		"Luxemburg": "Európa",
+
+		"Madagaszkár": "Afrika",
+		"Magyarország": "Európa",
+		"Malajzia": "Ázsia",
+		"Malawi": "Afrika",
+		"Maldív-szigetek": "Ázsia",
+		"Mali": "Afrika",
+		"Málta": "Európa",
+		"Marokkó": "Afrika",
+		"Marshall-szigetek": "Óceánia",
+		"Mauritánia": "Afrika",
+		"Mauritius": "Afrika",
+		"Mexikó": "Amerika",
+		"Mianmar": "Ázsia",
+		"Mikronézia": "Óceánia",
+		"Moldova": "Európa",
+		"Monaco": "Európa",
+		"Mongólia": "Ázsia",
+		"Montenegró": "Európa",
+		"Mozambik": "Afrika",
+
+		"Namíbia": "Afrika",
+		"Nauru": "Óceánia",
+		"Nepál": "Ázsia",
+		"Nicaragua": "Amerika",
+		"Niger": "Afrika",
+		"Nigéria": "Afrika",
+		"Németország": "Európa",
+		"Norvégia": "Európa",
+
+		"Olaszország": "Európa",
+		"Omán": "Ázsia",
+		"Oroszország": "Európa",
+
+		"Örményország": "Európa",
+
+		"Pakisztán": "Ázsia",
+		"Palau": "Óceánia",
+		"Palesztina": "Ázsia",
+		"Panama": "Amerika",
+		"Pápua Új-Guinea": "Óceánia",
+		"Paraguay": "Amerika",
+		"Peru": "Amerika",
+		"Portugália": "Európa",
+
+		"RCP": "Európa",
+		"Románia": "Európa",
+		"Ruanda": "Afrika",
+
+		"Saint Kitts és Nevis": "Amerika",
+		"Saint Lucia": "Amerika",
+		"Saint Vincent és a Grenadine-szigetek": "Amerika",
+		"Salamon-szigetek": "Óceánia",
+		"Salvador": "Amerika",
+		"San Marino": "Európa",
+		"São Tomé és Príncipe": "Afrika",
+		"Spanyolország": "Európa",
+		"Srí Lanka": "Ázsia",
+		"Suriname": "Amerika",
+		"Svájc": "Európa",
+		"Svédország": "Európa",
+		"Szaúd-Arábia": "Ázsia",
+		"Szenegál": "Afrika",
+		"Szerbia": "Európa",
+		"Seychelle-szigetek": "Afrika",
+		"Sierra Leone": "Afrika",
+		"Szingapúr": "Ázsia",
+		"Szíria": "Ázsia",
+		"Szlovákia": "Európa",
+		"Szlovénia": "Európa",
+		"Szomália": "Afrika",
+		"Szudán": "Afrika",
+
+		"Tádzsikisztán": "Ázsia",
+		"Tajvan": "Ázsia",
+		"Tanzánia": "Afrika",
+		"Thaiföld": "Ázsia",
+		"Togo": "Afrika",
+		"Tonga": "Óceánia",
+		"Trinidad és Tobago": "Amerika",
+		"Tunézia": "Afrika",
+		"Tutejšyja": "Európa",
+		"Törökország": "Ázsia",
+		"Türkmenisztán": "Ázsia",
+		"Tuvalu": "Óceánia",
+
+		"Uganda": "Afrika",
+		"Ukrajna": "Európa",
+		"Uruguay": "Amerika",
+		"Új-Zéland": "Óceánia",
+		"Üzbegisztán": "Ázsia",
+
+		"Vanuatu": "Óceánia",
+		"Vatikán": "Európa",
+		"Venezuela": "Amerika",
+		"Vietnam": "Ázsia",
+
+		"Zambia": "Afrika",
+		"Zimbabwe": "Afrika",
+		"Zöld-foki Köztársaság": "Afrika",
+	  };
+
+	  return continents[country] || "Ismeretlen";
+	}
+
+	function countryFlag(country) {
+
+	  const flags = {
+
+		"Afganisztán": "af",
+		"Albánia": "al",
+		"Algéria": "dz",
+		"Andorra": "ad",
+		"Angola": "ao",
+		"Antigua és Barbuda": "ag",
+		"Argentína": "ar",
+		"Ausztrália": "au",
+		"Ausztria": "at",
+		"Azerbajdzsán": "az",
+
+		"Bahama-szigetek": "bs",
+		"Bahrein": "bh",
+		"Banglades": "bd",
+		"Barbados": "bb",
+		"Belgium": "be",
+		"Belize": "bz",
+		"Benin": "bj",
+		"Bhután": "bt",
+		"Bissau-Guinea": "gw",
+		"Bolívia": "bo",
+		"Bosznia-Hercegovina": "ba",
+		"Botswana": "bw",
+		"Brazília": "br",
+		"Brunei": "bn",
+		"Bulgária": "bg",
+		"Burkina Faso": "bf",
+		"Burundi": "bi",
+
+		"Chile": "cl",
+		"Ciprus": "cy",
+		"Costa Rica": "cr",
+		"Comore-szigetek": "km",
+		"Csád": "td",
+		"Csehország": "cz",
+
+		"Dánia": "dk",
+		"Dél-afrikai Köztársaság": "za",
+		"Dél-Korea": "kr",
+		"Dél-Szudán": "ss",
+		"Dominika": "dm",
+		"Dominikai Köztársaság": "do",
+		"Dzsibuti": "dj",
+
+		"Ecuador": "ec",
+		"Egyenlítői-Guinea": "gq",
+		"Egyesült Arab Emírségek": "ae",
+		"Egyesült Államok": "us",
+		"Egyesült Királyság": "gb",
+		"Egyiptom": "eg",
+		"Elefántcsontpart": "ci",
+		"Eritrea": "er",
+		"Észtország": "ee",
+		"Eswatini": "sz",
+		"Etiópia": "et",
+
+		"Fehéroroszország": "by",
+		"Fidzsi": "fj",
+		"Finnország": "fi",
+		"Franciaország": "fr",
+		"Fülöp-szigetek": "ph",
+
+		"Gabon": "ga",
+		"Gambia": "gm",
+		"Ghána": "gh",
+		"Görögország": "gr",
+		"Grenada": "gd",
+		"Grúzia": "ge",
+		"Guatemala": "gt",
+		"Guinea": "gn",
+		"Guyana": "gy",
+
+		"Haiti": "ht",
+		"Hollandia": "nl",
+		"Honduras": "hn",
+		"Hongkong": "hk",
+		"Horvátország": "hr",
+
+		"India": "in",
+		"Indonézia": "id",
+		"Irak": "iq",
+		"Irán": "ir",
+		"Írország": "ie",
+		"Izland": "is",
+		"Izrael": "il",
+
+		"Jamaica": "jm",
+		"Japán": "jp",
+		"Jemen": "ye",
+		"Jordánia": "jo",
+
+		"Kambodzsa": "kh",
+		"Kamerun": "cm",
+		"Kanada": "ca",
+		"Katalónia": "ct",
+		"Katar": "qa",
+		"Kazahsztán": "kz",
+		"Kelet-Timor": "tl",
+		"Kenya": "ke",
+		"Kína": "cn",
+		"Kirgizisztán": "kg",
+		"Kiribati": "ki",
+		"Kolumbia": "co",
+		"Kongói Demokratikus Köztársaság": "cd",
+		"Közép-afrikai Köztársaság": "cf",
+		"Kuba": "cu",
+		"Kuvait": "kw",
+
+		"Laosz": "la",
+		"Lengyelország": "pl",
+		"Lettország": "lv",
+		"Libanon": "lb",
+		"Libéria": "lr",
+		"Líbia": "ly",
+		"Liechtenstein": "li",
+		"Litvánia": "lt",
+		"Luxemburg": "lu",
+
+		"Madagaszkár": "mg",
+		"Magyarország": "hu",
+		"Malajzia": "my",
+		"Malawi": "mw",
+		"Maldív-szigetek": "mv",
+		"Mali": "ml",
+		"Málta": "mt",
+		"Marokkó": "ma",
+		"Marshall-szigetek": "mh",
+		"Mauritánia": "mr",
+		"Mauritius": "mu",
+		"Mexikó": "mx",
+		"Mianmar": "mm",
+		"Mikronézia": "fm",
+		"Moldova": "md",
+		"Monaco": "mc",
+		"Mongólia": "mn",
+		"Montenegró": "me",
+		"Mozambik": "mz",
+
+		"Namíbia": "na",
+		"Nauru": "nr",
+		"Nepál": "np",
+		"Nicaragua": "ni",
+		"Niger": "ne",
+		"Nigéria": "ng",
+		"Németország": "de",
+		"Norvégia": "no",
+
+		"Olaszország": "it",
+		"Omán": "om",
+		"Oroszország": "ru",
+
+		"Örményország": "am",
+
+		"Pakisztán": "pk",
+		"Palau": "pw",
+		"Palesztina": "ps",
+		"Panama": "pa",
+		"Pápua Új-Guinea": "pg",
+		"Paraguay": "py",
+		"Peru": "pe",
+		"Portugália": "pt",
+
+		"RCP": "rc",
+		"Románia": "ro",
+		"Ruanda": "rw",
+
+		"Saint Kitts és Nevis": "kn",
+		"Saint Lucia": "lc",
+		"Saint Vincent és a Grenadine-szigetek": "vc",
+		"Salamon-szigetek": "sb",
+		"Salvador": "sv",
+		"San Marino": "sm",
+		"São Tomé és Príncipe": "st",
+		"Spanyolország": "es",
+		"Srí Lanka": "lk",
+		"Suriname": "sr",
+		"Svájc": "ch",
+		"Svédország": "se",
+		"Szaúd-Arábia": "sa",
+		"Szenegál": "sn",
+		"Szerbia": "rs",
+		"Seychelle-szigetek": "sc",
+		"Sierra Leone": "sl",
+		"Szingapúr": "sg",
+		"Szíria": "sy",
+		"Szlovákia": "sk",
+		"Szlovénia": "si",
+		"Szomália": "so",
+		"Szudán": "sd",
+		"Tádzsikisztán": "tj",
+		"Tajvan": "tw",
+		"Tanzánia": "tz",
+		"Thaiföld": "th",
+		"Togo": "tg",
+		"Tonga": "to",
+		"Trinidad és Tobago": "tt",
+		"Tunézia": "tn",
+		"Tutejšyja": "tu",
+		"Törökország": "tr",
+		"Türkmenisztán": "tm",
+		"Tuvalu": "tv",
+
+		"Uganda": "ug",
+		"Ukrajna": "ua",
+		"Uruguay": "uy",
+		"Új-Zéland": "nz",
+		"Üzbegisztán": "uz",
+
+		"Vanuatu": "vu",
+		"Vatikán": "va",
+		"Venezuela": "ve",
+		"Vietnam": "vn",
+
+		"Zambia": "zm",
+		"Zimbabwe": "zw",
+		"Zöld-foki Köztársaság": "cv",
+	  };
+
+	  return flags[country] || "unknown";
+	}
+
+	
+	function formatDate(year, shortDate) {
+
+	  const months = [
+		"jan.",
+		"febr.",
+		"márc.",
+		"ápr.",
+		"máj.",
+		"jún.",
+		"júl.",
+		"aug.",
+		"szept.",
+		"okt.",
+		"nov.",
+		"dec."
+	  ];
+
+	  const parts = shortDate.split(".");
+
+	  const month = Number(parts[0]);
+	  const day = Number(parts[1]);
+
+	  return `${year}. ${months[month - 1]} ${day}.`;
+	}
+	
+    function resultClass(match) {
+      if (match.match_hu > match.match_opp) return "win";
+      if (match.match_hu < match.match_opp) return "loss";
+      return "draw";
+    }
+
+	function renderMatchCard(match) {
+
+	  const duelsHtml = match.duels
+		.sort((a, b) => a.duel_no - b.duel_no)
+		.map(duel => {
+		  const huWon = duel.hu_score > duel.opp_score;
+
+		  return `
+			<div class="duel">
+			  <div class="player ${huWon ? "player-win" : "player-loss"}">
+				${duel.hu_player}
+			  </div>
+
+			  <div class="duel-score">
+				  ${
+					duel.gamestats_link
+					  ? `<a href="${duel.gamestats_link}"
+							target="_blank"
+							class="duel-link">
+							${duel.hu_score}–${duel.opp_score}
+						 </a>`
+					  : `${duel.hu_score}–${duel.opp_score}`
+				  }
+			  </div>
+
+			  <div class="opp-player">
+				${duel.opp_player}
+			  </div>
+			</div>
+		  `;
+		})
+		.join("");
+
+	  const card = document.createElement("article");
+
+	  let competitionClass = "card-friendly";
+
+	  if (match.competition === "vb") {
+		competitionClass = "card-vb";
+	  }
+
+	  if (match.competition === "Eb") {
+		competitionClass = "card-eb";
+	  }
+
+	  card.className = `card ${competitionClass}`;
+
+	  const streamLinks = [match.stream_link_1, match.stream_link_2]
+		  .filter(link => link && link.trim() !== "");
+
+	  const streamIconsHtml = streamLinks.length
+		  ? `
+			<div class="stream-icons">
+			  ${streamLinks.map((link, index) => {
+				const tooltip =
+				  streamLinks.length === 1
+					? "Közvetítés megnyitása"
+					: `${index + 1}. közvetítés megnyitása`;
+
+				return `
+				  <a href="${link}"
+					 target="_blank"
+					 class="stream-link"
+					 title="${tooltip}">
+					<i data-lucide="play"></i>
+				  </a>
+				`;
+			  }).join("")}
+			</div>
+		  `
+		  : "";
+
+	  card.innerHTML = `
+		${streamIconsHtml}
+		
+		<div class="opponent">
+		  <img class="flag"
+			   src="flags/${countryFlag(match.opponent)}.webp"
+			   alt="">
+		  ${match.opponent}
+		</div>
+
+		<div class="meta">
+		  ${formatDate(match.year, match.date)} ·
+		  ${competitionLabel(match.competition)}
+		</div>
+
+		<div class="score ${resultClass(match)}">
+		  ${match.match_hu} – ${match.match_opp}
+		</div>
+
+		${duelsHtml}
+	  `;
+
+	  return card;
+	}
+
+	function createShowMoreButton() {
+	  const button = document.createElement("button");
+	  button.className = "show-more-button";
+	  button.textContent = "További mérkőzések";
+
+	  button.addEventListener("click", () => {
+		app.querySelectorAll(".hidden-mobile-card").forEach(card => {
+		  card.classList.remove("hidden-mobile-card");
+		});
+
+		app.querySelectorAll(".hidden-mobile-year").forEach(year => {
+		  year.classList.remove("hidden-mobile-year");
+		});
+
+		button.remove();
+	  });
+
+	  return button;
+	}
+
+	
+	function renderMatchCards(matches, matchesDiv, startIndex = 0) {
+	  let showMoreButton = null;
+
+	  matches.forEach((match, index) => {
+		const globalIndex = startIndex + index;
+		const card = renderMatchCard(match);
+
+		if (isMobileView() && globalIndex >= MOBILE_CARD_LIMIT) {
+		  card.classList.add("hidden-mobile-card");
+		}
+
+		matchesDiv.appendChild(card);
+	  });
+
+	  if (isMobileView() && startIndex < MOBILE_CARD_LIMIT && startIndex + matches.length > MOBILE_CARD_LIMIT) {
+		showMoreButton = document.createElement("button");
+		showMoreButton.className = "show-more-button";
+		showMoreButton.textContent = "További mérkőzések";
+
+		showMoreButton.addEventListener("click", () => {
+		  app.querySelectorAll(".hidden-mobile-card").forEach(card => {
+			card.classList.remove("hidden-mobile-card");
+		  });
+
+		  app.querySelectorAll(".hidden-mobile-year").forEach(year => {
+			year.classList.remove("hidden-mobile-year");
+		  });
+
+		  showMoreButton.remove();
+		});
+
+	  }
+
+	  return showMoreButton;
+	}
+
+	function renderWithoutYears(rows) {
+
+	  app.innerHTML = "";
+
+	  const matches = Object.values(groupData(rows))
+		.flatMap(year => Object.values(year))
+		.sort((a, b) => {
+		  if (a.year !== b.year) {
+			return b.year - a.year;
+		  }
+
+		  return Number(b.match_no) - Number(a.match_no);
+		});
+
+	  const matchesDiv = document.createElement("div");
+	  matchesDiv.className = "matches";
+
+	  const showMoreButton = renderMatchCards(matches, matchesDiv);
+
+  	  app.appendChild(matchesDiv);
+
+	  if (showMoreButton) {
+	    app.appendChild(showMoreButton);
+	  }
+
+	  if (window.lucide) {
+		lucide.createIcons();
+	  }
+	}
+
+	function render(years) {
+	  app.innerHTML = "";
+
+	  let renderedCardCount = 0;
+
+	  const totalMatchCount = Object.values(years)
+		.reduce((sum, yearMatches) => sum + Object.keys(yearMatches).length, 0);
+
+	  Object.keys(years).sort((a, b) => b - a).forEach((year, index) => {
+		const yearBlock = document.createElement("section");
+		yearBlock.className = index === 0 ? "year-block first-year" : "year-block";
+
+		const matches = Object.values(years[year])
+		  .sort((a, b) => Number(b.match_no) - Number(a.match_no));
+
+		const wins = matches.filter(m => m.match_hu > m.match_opp).length;
+		const losses = matches.filter(m => m.match_hu < m.match_opp).length;
+		const draws = matches.filter(m => m.match_hu === m.match_opp).length;
+
+		const duelWins = matches.reduce((sum, m) =>
+		  sum + m.duels.filter(d => d.hu_score > d.opp_score).length, 0
+		);
+
+		const duelCount = matches.reduce((sum, m) => sum + m.duels.length, 0);
+
+		const duelWinRate = duelCount
+		  ? Math.round((duelWins / duelCount) * 100)
+		  : 0;
+
+		const matchTextParts = [
+		  `${matches.length} mérkőzés`,
+		  `${wins} győzelem`,
+		  `${losses} vereség`
+		];
+
+		if (draws > 0) {
+		  matchTextParts.push(`${draws} döntetlen`);
+		}
+
+		const gameWins = matches.reduce((sum, m) =>
+		  sum + m.duels.reduce((s, d) => s + d.hu_score, 0), 0
+		);
+
+		const gameLosses = matches.reduce((sum, m) =>
+		  sum + m.duels.reduce((s, d) => s + d.opp_score, 0), 0
+		);
+
+		const gameCount = gameWins + gameLosses;
+
+		const gameWinRate = gameCount
+		  ? Math.round((gameWins / gameCount) * 100)
+		  : 0;
+
+		yearBlock.innerHTML = `
+		  <div class="year-header">
+			<div class="year">${year}</div>
+
+			<div class="year-summary">
+			  <div class="year-summary-line">
+				<i data-lucide="trophy" class="stat-icon match-icon"></i>
+				<span>${matchTextParts.join(" · ")}</span>
+			  </div>
+
+			  <div class="year-summary-line">
+				<i data-lucide="swords" class="stat-icon duel-icon"></i>
+				<span>${duelCount} párharc · ${duelWins} győzelem (${duelWinRate}%)</span>
+			  </div>
+
+			  <div class="year-summary-line">
+				<i data-lucide="chart-column" class="stat-icon game-icon"></i>
+				<span>${gameCount} játszma · ${gameWins} győzelem (${gameWinRate}%)</span>
+			  </div>
+			</div>
+		  </div>
+		`;
+
+		const matchesDiv = document.createElement("div");
+		matchesDiv.className = "matches";
+
+		const startIndex = renderedCardCount;
+
+		renderMatchCards(matches, matchesDiv, startIndex);
+
+		renderedCardCount += matches.length;
+
+		if (isMobileView() && startIndex >= MOBILE_CARD_LIMIT) {
+		  yearBlock.classList.add("hidden-mobile-year");
+		}
+
+		yearBlock.appendChild(matchesDiv);
+		app.appendChild(yearBlock);
+	  });
+
+	  if (isMobileView() && totalMatchCount > MOBILE_CARD_LIMIT) {
+		app.appendChild(createShowMoreButton());
+	  }
+
+	  if (window.lucide) {
+		lucide.createIcons();
+	  }
+	}
+
+    window.handleSheetData = function(response) {
+      try {
+        const cols = response.table.cols.map(col => col.label);
+
+        const rows = response.table.rows.map(r => {
+          const obj = {};
+
+          cols.forEach((col, i) => {
+            obj[col] =
+              r.c[i] && r.c[i].v !== null
+                ? String(r.c[i].v).trim()
+                : "";
+          });
+
+          return obj;
+        });
+
+		allRows = rows;
+
+		fillOpponentFilter(rows);
+
+  	    renderIntro(rows);
+		applyFilters();		
+		
+      } catch (e) {
+        app.innerHTML = "Hiba feldolgozás közben:<br><pre>" + e.message + "</pre>";
+      }
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://docs.google.com/spreadsheets/d/1Ni_NBunNrlJ1RNkNGH8R64w_Jjy0N3gFB2YNi4DfX6w/gviz/tq?gid=2102518483&tqx=out:json;responseHandler:handleSheetData";
+
+    script.onerror = function() {
+      app.innerHTML = "Nem sikerült betölteni a Google Sheet adatokat.";
+    };
+
+    document.body.appendChild(script);
+  </script>
+
+</body>
+</html>
