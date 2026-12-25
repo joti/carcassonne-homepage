@@ -49,7 +49,17 @@ function yes(x){return /^(igen|true|1|x)$/i.test((x||'').trim())}
 function parseCSV(input,required){const text=input.replace(/^\uFEFF/,'');let rows=[],row=[],field='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else q=false}else field+=c}else if(c==='"'&&field==='')q=true;else if(c===','){row.push(field);field=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);rows.push(row);row=[];field=''}else field+=c}if(q)throw Error('Érvénytelen CSV');if(field||row.length){row.push(field);rows.push(row)}const heads=(rows.shift()||[]).map(x=>x.trim().toLowerCase());if(!required.every(x=>heads.includes(x)))throw Error('Hiányzó oszlopok: '+required.filter(x=>!heads.includes(x)).join(', '));return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(heads.map((k,i)=>[k,(r[i]||'').trim()])))}
 function dateInfo(s=''){let t=s.trim();if(!t)return null;let m=t.match(/^(\d{4})[.\-/]\s*(\d{1,2})(?:[.\-/]\s*(\d{1,2}))?\s*\.?$/);let y,mo,d,season;if(m){y=+m[1];mo=+m[2];d=m[3]?+m[3]:null}else{m=t.match(/^(\d{4})\.?\s+(\p{L}+)\.?$/u);if(m){y=+m[1];mo=months.indexOf(m[2].toLowerCase())+1||({tavasz:3,nyár:6,ősz:9,tél:12})[m[2].toLowerCase()];if(!months.includes(m[2].toLowerCase()))season=m[2];d=null}else if(/^\d{4}\.?$/.test(t)){y=parseInt(t,10);mo=1;season='';d=null}else return null}if(!mo||mo<1||mo>12||(d!==null&&(d<1||d>new Date(y,mo,0).getDate())))return null;return {y,m:mo,d,season,sort:y*10000+mo*100+(d||1),end:y*10000+mo*100+(d||new Date(y,mo,0).getDate())}}
 function dateText(s){let p=dateInfo(s);if(!p)return s||'';if(p.season!==undefined)return p.y+'.'+(p.season?' '+p.season:'');return p.y+'. '+months[p.m-1]+(p.d?' '+p.d+'.':'')}
-function fullDate(r){let a=dateText(r.kezdo_datum),b=dateText(r.veg_datum);return b&&b!==a?a+' – '+b:a||b}
+function fullDate(r){
+ let a=dateText(r.kezdo_datum),b=dateText(r.veg_datum);
+ if(!a||!b||a===b)return a||b;
+ let start=dateInfo(r.kezdo_datum),end=dateInfo(r.veg_datum);
+ if(!start||!end||start.y!==end.y)return a+' – '+b;
+ if(start.season===undefined&&end.season===undefined){
+  if(start.m===end.m&&start.d&&end.d)return start.y+'. '+months[start.m-1]+' '+start.d+'–'+end.d+'.';
+  if(!start.d&&!end.d)return start.y+'. '+months[start.m-1]+'–'+months[end.m-1];
+ }
+ return a+' – '+b.replace(/^\d{4}\.\s*/,'');
+}
 function url(raw){try{let u=new URL(raw);return ['https:','http:'].includes(u.protocol)?u:null}catch{return null}}
 function link(raw,txt,cls=''){let u=url(raw);if(!u)return null;let a=el('a',cls,txt);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}
 function picture(r){let u=url(r.kep);if(!u)return null;let src=u.href;if(u.hostname==='drive.google.com'){let id=u.pathname.match(/^\/file\/d\/([\w-]+)(?:\/|$)/)?.[1]||u.searchParams.get('id');if(!id||!/^[-\w]+$/.test(id))return null;let thumb=new URL('https://drive.google.com/thumbnail');thumb.searchParams.set('id',id);thumb.searchParams.set('sz','w1200');if(u.searchParams.has('resourcekey'))thumb.searchParams.set('resourcekey',u.searchParams.get('resourcekey'));src=thumb.href}let f=el('figure','news-image'),img=el('img');img.alt=r.kep_alt||r.kep_alairas||r.cim;img.loading='lazy';img.decoding='async';img.onerror=()=>f.remove();let a=link(r.link||r.kep,'');if(a){a.append(img);f.append(a)}else f.append(img);if(r.kep_alairas)f.append(el('figcaption','',r.kep_alairas));img.src=src;return f}
